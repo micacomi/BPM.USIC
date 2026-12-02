@@ -337,8 +337,7 @@ profile is used only to estimate calories in the session summary.
 
 ## How this was made
 
-I built BPMusic with a lot of help from Claude, Anthropic's AI assistant. I
-used it throughout development: writing and fixing code, debugging the app on
+I built BPMusic with a lot of help from Claude - Used it throughout development: writing and fixing code, debugging the app on
 my own phone and watch, the visual design, and a large part of this README.
 
 I relied on it most for the documentation, and above all for the legal and
@@ -348,8 +347,8 @@ They describe what the app does and the reasoning behind it as well as I
 understand it, but they are not legal advice and have not been reviewed by a
 lawyer.
 
-The project idea, the decisions about what it should do, the testing on real
-devices and the responsibility for the result are mine.
+The project idea, the written code, the decisions about what it should do, 
+the testing on real devices and the responsibility for the result are mine.
 
 ## Credits
 
