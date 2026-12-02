@@ -10,6 +10,27 @@ stays simple.
 
 Fourth year project, Singidunum University, Niš.
 
+## See it working
+
+Recorded on a Galaxy S22 and a Galaxy Watch4, with Spotify. The screen
+recordings have no sound.
+
+| Demo: the music follows the heart | Run: the beat follows the stride |
+|:---:|:---:|
+| <img src="docs/media/demo.gif" width="300" alt="Demo mode with the heart rate sweeping up and down and the music changing to follow it"> | <img src="docs/media/run.gif" width="300" alt="Run mode with a simulated stride taking over the tempo"> |
+
+**[Watch the full demo, 2:40 (MP4)](docs/media/demo.mp4)**
+
+| Home | Live session | After Stop |
+|:---:|:---:|:---:|
+| <img src="docs/media/home.png" width="240" alt="Home screen with the live heart rate from the watch"> | <img src="docs/media/session.png" width="240" alt="Live session with the heart rate ring and the playing track"> | <img src="docs/media/summary.png" width="240" alt="Session summary with time, heart rate and zones"> |
+
+| Chart and soundtrack | Intervals | History |
+|:---:|:---:|:---:|
+| <img src="docs/media/summary-soundtrack.png" width="240" alt="Heart and music chart with the songs played"> | <img src="docs/media/intervals.png" width="240" alt="Intervals mode with the WORK countdown"> | <img src="docs/media/history.png" width="240" alt="History of past sessions"> |
+
+<p align="center"><img src="docs/media/watch.png" width="200" alt="The watch app during a workout"><br><em>The watch during a workout: heart rate, music tempo, like, stop and skip.</em></p>
+
 ## The story
 
 BPMusic is a project I have been working on for two years.

@@ -170,7 +170,7 @@ fun SessionScreen(
  * across a room before the words do.
  */
 @Composable
-private fun IntervalBanner(phase: com.bpmusic.core.IntervalPhase) {
+fun IntervalBanner(phase: com.bpmusic.core.IntervalPhase) {
     val colour = if (phase.working) modeColour(SessionMode.INTERVAL) else Bpm.Muted
     val left = phase.secondsLeft.toInt()
     Gap(8)

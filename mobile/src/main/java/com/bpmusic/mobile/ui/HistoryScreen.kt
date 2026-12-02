@@ -114,7 +114,7 @@ fun HistoryScreen() {
                         OneLine(
                             listOfNotNull(
                                 s.avgHr?.let { "$it bpm" },
-                                "${s.tracks.size} songs",
+                                songsLabel(s.tracks.size),
                             ).joinToString(" · "),
                             MaterialTheme.typography.labelMedium,
                             color = Bpm.Muted,
@@ -126,6 +126,9 @@ fun HistoryScreen() {
         }
     }
 }
+
+/** 1 song, 2 songs. */
+fun songsLabel(n: Int) = if (n == 1) "1 song" else "$n songs"
 
 private fun dateOf(millis: Long): String =
     SimpleDateFormat("EEE d MMM, HH:mm", Locale.getDefault()).format(Date(millis))

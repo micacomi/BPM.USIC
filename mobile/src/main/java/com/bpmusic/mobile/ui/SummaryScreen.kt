@@ -81,7 +81,7 @@ fun ColumnScope.SessionSummaryView(summary: SessionSummary, trace: List<TracePoi
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             SectionLabel("Soundtrack", Modifier.weight(1f))
             OneLine(
-                "${summary.tracks.size} songs · ${summary.likes} liked · ${summary.skips} skipped",
+                "${songsLabel(summary.tracks.size)} · ${summary.likes} liked · ${summary.skips} skipped",
                 MaterialTheme.typography.labelMedium,
                 color = Bpm.Muted,
             )

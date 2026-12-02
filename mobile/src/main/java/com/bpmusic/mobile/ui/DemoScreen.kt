@@ -180,6 +180,11 @@ fun DemoScreen(onBack: () -> Unit) {
             ModeChips(mode, onPick = { mode = it })
             Gap(10)
         }
+        // Intervals: the WORK / REST countdown, as on the live session screen.
+        state.interval?.takeIf { state.running }?.let {
+            IntervalBanner(it)
+            Gap(10)
+        }
 
         // The pulse is set by hand here. Everything after it is the real app.
         Panel(accent = Bpm.Pulse.copy(alpha = 0.6f)) {
