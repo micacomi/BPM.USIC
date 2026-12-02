@@ -24,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Menu
@@ -68,6 +69,7 @@ import com.bpmusic.mobile.ui.Bpm
 import com.bpmusic.mobile.ui.BpmusicTheme
 import com.bpmusic.mobile.ui.DemoScreen
 import com.bpmusic.mobile.ui.DiscoverScreen
+import com.bpmusic.mobile.ui.HistoryScreen
 import com.bpmusic.mobile.ui.HomeScreen
 import com.bpmusic.mobile.ui.LibraryScreen
 import com.bpmusic.mobile.ui.LivePill
@@ -80,7 +82,7 @@ import com.bpmusic.mobile.ui.SessionScreen
 import com.bpmusic.mobile.ui.SpotifyScreen
 import kotlinx.coroutines.launch
 
-enum class Screen { ONBOARDING, BASELINE, HOME, SESSION, LIBRARY, SPOTIFY, DISCOVER, DEMO }
+enum class Screen { ONBOARDING, BASELINE, HOME, SESSION, LIBRARY, SPOTIFY, DISCOVER, DEMO, HISTORY }
 
 class MainActivity : ComponentActivity() {
 
@@ -184,6 +186,7 @@ class MainActivity : ComponentActivity() {
                         Screen.DEMO -> DemoScreen(
                             onBack = { go(Screen.HOME) },
                         )
+                        Screen.HISTORY -> HistoryScreen()
                         Screen.HOME -> HomeScreen(
                             onStart = { m, spotify ->
                                 startMode = m
@@ -395,6 +398,7 @@ private val DrawerGroups = listOf(
         DrawerItem(Screen.HOME, "Home", Icons.Filled.Home),
         DrawerItem(Screen.SESSION, "Live session", Icons.Filled.Favorite),
         DrawerItem(Screen.DEMO, "Demo mode", Icons.Filled.Tune),
+        DrawerItem(Screen.HISTORY, "History", Icons.Filled.History),
     ),
     "Music" to listOf(
         DrawerItem(Screen.DISCOVER, "Build playlists", Icons.Filled.QueueMusic),
@@ -414,6 +418,7 @@ private fun titleFor(screen: Screen): String = when (screen) {
     Screen.SPOTIFY -> "Spotify"
     Screen.DISCOVER -> "Playlists"
     Screen.DEMO -> "Demo mode"
+    Screen.HISTORY -> "History"
     Screen.BASELINE -> "Resting heart rate"
     Screen.ONBOARDING -> "Setup"
 }

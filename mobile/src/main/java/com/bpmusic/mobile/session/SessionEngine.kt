@@ -500,6 +500,14 @@ class SessionEngine(
     /** Set by the app to also save a liked Spotify track in Spotify itself. */
     var onLiked: ((Track) -> Unit)? = null
 
+    /** Drops the summary held for the screen after Stop. For erasure. */
+    fun forgetSummary() {
+        _state.value = _state.value.copy(summary = null)
+    }
+
+    /** Set by the app to keep each finished session in the history. */
+    var onSessionFinished: ((SessionSummary) -> Unit)? = null
+
     /** Local files: nudge the playback rate, on a bar boundary so it is not heard. */
     private fun followByStretching(
         controller: TempoController,
@@ -694,6 +702,7 @@ class SessionEngine(
         // Anything shorter than half a minute was a false start, not a session.
         val summary = recorder?.finish(System.currentTimeMillis())?.takeIf { it.durationSec >= 30 }
         recorder = null
+        summary?.let { onSessionFinished?.invoke(it) }
         hrJob?.cancel(); controlJob?.cancel(); statusJob?.cancel()
         hrJob = null; controlJob = null; statusJob = null
         controller = null

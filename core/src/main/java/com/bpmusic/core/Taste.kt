@@ -72,6 +72,12 @@ class Taste(data: TasteData = TasteData()) {
         )
     }
 
+    /** Forgets everything learned. For erasure. */
+    @Synchronized
+    fun reset() {
+        data = TasteData()
+    }
+
     /** Takes a like back: the track is no longer liked and the nudge is undone. */
     @Synchronized
     fun unlike(track: Track) {

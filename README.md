@@ -41,7 +41,7 @@ Fourth year project, Singidunum University, Niš.
 | Auto-pause when the watch comes off, resume when it is back | done, unit tested |
 | CPU wake lock for the length of a session | done |
 | Text that shrinks to fit, layouts that adapt to narrow screens | done |
-| Saved history of past sessions | not started |
+| Saved history of past sessions, and one-button erasure of all personal data | done |
 | Huawei support | not started, see below |
 | Generated / procedural music | not started, see below |
 
@@ -310,10 +310,13 @@ device and the compliance burden changes completely.
 
 Heart rate and the health questionnaire are special-category personal data under
 GDPR and the Serbian ZZPL. They are stored in app-private storage and never
-transmitted. `ProfileStore.wipe()` is the right-to-erasure implementation.
+transmitted. "Delete my data" in Health check is the right-to-erasure
+implementation (`Components.eraseMyData()`): it deletes the profile and health
+answers, the taste data and the whole session history, files and all.
 
-What the listener likes and skips is kept the same way, in `taste.json` in
-app-private storage, and never sent anywhere. The optional weight in the
+What the listener likes and skips is kept the same way, in `taste.json`, and
+past sessions in `sessions.json`, both in app-private storage and never sent
+anywhere. The optional weight in the
 profile is used only to estimate calories in the session summary.
 
 ## Known gaps
@@ -325,8 +328,7 @@ profile is used only to estimate calories in the session summary.
 - Analysis runs in a plain coroutine. Move it to WorkManager with a
   `requiresCharging` constraint before shipping.
 - No BLE device picker UI; `BleHeartRateSource` takes a MAC address directly.
-- Session summaries are shown after Stop but not saved; there is no history yet.
-- `ProfileStore.wipe()` does not yet delete `taste.json`.
+- History keeps summaries, not the minute-by-minute chart.
 - Run mode depends on the watch reporting steps per minute during a walking
   exercise, which is not yet confirmed on a Galaxy Watch4; without it, Run
   follows the heart.

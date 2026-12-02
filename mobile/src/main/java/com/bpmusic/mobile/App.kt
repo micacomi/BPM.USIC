@@ -6,6 +6,7 @@ import com.bpmusic.mobile.analysis.AnalysisQueue
 import com.bpmusic.mobile.analysis.LibraryScanner
 import com.bpmusic.mobile.audio.PlaybackEngine
 import com.bpmusic.mobile.data.ProfileStore
+import com.bpmusic.mobile.data.SessionHistory
 import com.bpmusic.mobile.data.TasteStore
 import com.bpmusic.mobile.data.TrackLibrary
 import com.bpmusic.mobile.hr.DemoHeartRateSource
@@ -53,6 +54,7 @@ class Components(context: Context) {
     val poolBuilder = PoolBuilder(spotifyApi, tempoLookup, library, appScope, modePlaylists)
 
     val tasteStore = TasteStore(context, appScope)
+    val sessionHistory = SessionHistory(context, appScope)
     val sessionEngine = SessionEngine(appScope, library, profileStore, playback, tasteStore)
 
     init {
@@ -65,6 +67,21 @@ class Components(context: Context) {
         sessionEngine.onLiked = { track ->
             appScope.launch(Dispatchers.IO) { modePlaylists.saveLiked(track) }
         }
+        sessionEngine.onSessionFinished = { summary -> sessionHistory.add(summary) }
+    }
+
+    /**
+     * Right to erasure, one button: the profile and health answers, what the
+     * listener likes, and every saved session, files and all. The music
+     * library and the Spotify connection stay, since they are not health data
+     * and the user can remove those from their own screens.
+     */
+    suspend fun eraseMyData() {
+        sessionEngine.stop()
+        sessionEngine.forgetSummary()
+        sessionHistory.wipe()
+        tasteStore.wipe()
+        profileStore.wipe()
     }
 }
 

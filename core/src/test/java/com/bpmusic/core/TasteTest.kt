@@ -49,6 +49,16 @@ class TasteTest {
     }
 
     @Test
+    fun `reset forgets everything, for erasure`() {
+        val taste = Taste()
+        taste.record(TasteEvent.LIKE, track("a", "Daft Punk", genres = listOf("house")))
+        taste.record(TasteEvent.BAN, track("b", "Loud Band"))
+        taste.reset()
+        assertEquals(TasteData(), taste.data)
+        assertFalse(taste.isBanned("b"))
+    }
+
+    @Test
     fun `unlike takes the like back`() {
         val taste = Taste()
         val song = track("a", "Daft Punk")

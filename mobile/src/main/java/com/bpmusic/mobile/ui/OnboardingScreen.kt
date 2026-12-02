@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -40,6 +42,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
     var weight by remember { mutableStateOf(profile.weightKg?.toInt()?.toString().orEmpty()) }
     var screening by remember { mutableStateOf(profile.screening) }
     var accepted by remember { mutableStateOf(false) }
+    var confirmErase by remember { mutableStateOf(false) }
 
     Page(
         dock = {
@@ -172,7 +175,46 @@ fun OnboardingScreen(onDone: () -> Unit) {
             }
         }
 
+        // Right to erasure. Only offered once there is something to erase.
+        if (profile.onboardingComplete) {
+            Gap(28)
+            SectionLabel("Your data")
+            Text(
+                "Your health answers, heart rates, session history and what you like are kept only " +
+                    "on this phone. You can delete all of it here. Your music library and Spotify " +
+                    "connection stay.",
+                style = MaterialTheme.typography.bodySmall,
+                color = Bpm.Muted,
+            )
+            Gap(10)
+            SecondaryAction("Delete my data", onClick = { confirmErase = true })
+        }
+
         Gap(12)
+    }
+
+    if (confirmErase) {
+        AlertDialog(
+            onDismissRequest = { confirmErase = false },
+            containerColor = Bpm.Panel,
+            title = { Text("Delete all your data?", color = Bpm.Text) },
+            text = {
+                Text(
+                    "Your profile, health answers, every saved session and everything the app has " +
+                        "learned about what you like will be deleted from this phone. This cannot be undone.",
+                    color = Bpm.Muted,
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmErase = false
+                    scope.launch { App.components.eraseMyData() }
+                }) { Text("Delete", color = Bpm.Stop) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmErase = false }) { Text("Keep", color = Bpm.Text) }
+            },
+        )
     }
 }
 

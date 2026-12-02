@@ -39,6 +39,13 @@ class TasteStore(context: Context, private val scope: CoroutineScope) {
         changed()
     }
 
+    /** Right to erasure: forget everything learned, and delete the file. */
+    fun wipe() {
+        taste.reset()
+        _data.value = taste.data
+        scope.launch(Dispatchers.IO) { runCatching { file.delete() } }
+    }
+
     private fun changed() {
         val snapshot = taste.data
         _data.value = snapshot
