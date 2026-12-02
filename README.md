@@ -363,8 +363,13 @@ profile is used only to estimate calories in the session summary.
 
 - Genre tags are not read from file metadata yet, so genre routing falls back to
   mode defaults.
-- Crossfades are volume-matched but not beat-matched. `Track.beatOffsetSec` is
-  already computed for this, it just is not used yet.
+- Crossfades between local files are volume-matched but not beat-matched.
+  `Track.beatOffsetSec` is already computed for this, it just is not used yet.
+  It was left for later on purpose: recent work went into the Spotify side,
+  where my own music is, and beat matching cannot apply there at all (Spotify
+  gives no control over playback speed or exact start timing). Doing it for
+  local files is the natural next step, since that is where the full idea
+  works, but it needs a library of local songs on the phone to test against.
 - Analysis runs in a plain coroutine. Move it to WorkManager with a
   `requiresCharging` constraint before shipping.
 - No BLE device picker UI; `BleHeartRateSource` takes a MAC address directly.
