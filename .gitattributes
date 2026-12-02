@@ -1,0 +1,5 @@
+# The design folder holds HTML mockups (one embeds a whole font file). They
+# are design notes, not part of the app, so GitHub leaves them out of the
+# language statistics and the repository shows as the Kotlin project it is.
+design/** linguist-documentation
+docs/** linguist-documentation
