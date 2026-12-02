@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">BPMusic</string>
+    <string name="tile_description">Heart rate, effort and what is playing</string>
+</resources>

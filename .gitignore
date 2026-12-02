@@ -1,0 +1,25 @@
+# Build output, in every module, not just the root.
+build/
+.gradle/
+.kotlin/
+.externalNativeBuild
+.cxx
+/captures
+*.apk
+*.aab
+
+# Android Studio
+*.iml
+/.idea
+.DS_Store
+
+# Holds the GetSongBPM API key and the SDK path. Never committed.
+local.properties
+
+# Spotify's App Remote SDK. No longer used by the build (playback goes
+# through the Web API), and not ours to redistribute.
+mobile/libs/*.aar
+
+# Old zips and backups next to the project
+*.zip
+*.rar

@@ -1,0 +1,16 @@
+﻿<resources>
+    <!--
+      Material.NoActionBar is the LIGHT theme. Compose was drawing a dark colour
+      scheme on top of a near-white window background, which is what made the
+      whole app look washed out. Both the parent and the window background have
+      to be dark or the mismatch comes back.
+    -->
+    <style name="Theme.BPMusic" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0A0B0C</item>
+        <item name="android:colorBackground">#0A0B0C</item>
+        <item name="android:statusBarColor">#0A0B0C</item>
+        <item name="android:navigationBarColor">#0A0B0C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

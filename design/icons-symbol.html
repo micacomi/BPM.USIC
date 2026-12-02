@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BPMusic: symbol icons</title>
+<style>
+  body { margin: 0; padding: 32px; background: #2a2d31; color: #e9e9e9; font-family: "Segoe UI", system-ui, sans-serif; }
+  h1 { font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #a8adb2; margin: 0 0 24px; font-size: 14px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 22px; max-width: 900px; }
+  .opt { background: #1e2124; border-radius: 16px; padding: 18px; text-align: center; }
+  .big { width: 120px; height: 120px; border-radius: 30%; overflow: hidden; margin: 0 auto; }
+  .small { width: 58px; height: 58px; border-radius: 30%; overflow: hidden; margin: 0 auto; }
+  svg { width: 100%; height: 100%; display: block; }
+  .opt h2 { font-size: 20px; margin: 14px 0 2px; }
+  .opt p { font-size: 13px; color: #a8adb2; margin: 0; line-height: 1.45; }
+  .home { margin-top: 30px; max-width: 900px; border-radius: 22px; padding: 26px 20px; background: linear-gradient(160deg, #3a2a52, #1d3348 55%, #2b1f2e); display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .app { text-align: center; }
+  .app span { display: block; font-size: 12px; margin-top: 6px; color: #fff; }
+</style>
+</head>
+<body>
+<h1>App icon: symbols on black</h1>
+<p class="sub">Six simple marks, each one shape, in the app colours: Peach Red is the heart, Sea Green is the music. Big on top, real size on a home screen below.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="92" y2="0"><stop offset="0" stop-color="#F15A30"/><stop offset="1" stop-color="#00B49B"/></linearGradient>
+    <linearGradient id="rgv" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="32"><stop offset="0" stop-color="#F15A30"/><stop offset="1" stop-color="#00B49B"/></linearGradient>
+    <symbol id="s1" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><path d="M54 82 L 28 56 C 18 46 20 30 34 27 C 43 25 50 30 54 37 C 58 30 65 25 74 27 C 88 30 90 46 80 56 Z" fill="none" stroke="#F15A30" stroke-width="6" stroke-linejoin="round"/><path d="M26 52 H 42 L 47 42 L 54 64 L 60 46 L 64 52 H 82" fill="none" stroke="#F3F1EA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s2" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><circle cx="34" cy="54" r="11" fill="#F15A30"/><path d="M52 38 A 22 22 0 0 1 52 70" fill="none" stroke="#00B49B" stroke-width="6" stroke-linecap="round"/><path d="M62 29 A 34 34 0 0 1 62 79" fill="none" stroke="#00B49B" stroke-width="6" stroke-linecap="round"/><path d="M72 21 A 46 46 0 0 1 72 87" fill="none" stroke="#00B49B" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="s3" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><g stroke="url(#rgv)" stroke-width="7" stroke-linecap="round"><line x1="25" y1="44" x2="25" y2="52"/><line x1="36" y1="34" x2="36" y2="62"/><line x1="47" y1="36" x2="47" y2="72"/><line x1="58" y1="36" x2="58" y2="78"/><line x1="69" y1="34" x2="69" y2="70"/><line x1="80" y1="36" x2="80" y2="60"/><line x1="91" y1="44" x2="91" y2="50"/></g></symbol>
+    <symbol id="s4" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><ellipse cx="42" cy="76" rx="14" ry="10.5" fill="#00B49B" transform="rotate(-22 42 76)"/><path d="M54 72 V 60 L 49 53 L 59 45 L 54 38 V 24" fill="none" stroke="#F15A30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 24 C 62 30 76 32 76 48" fill="none" stroke="#00B49B" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="s5" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><circle cx="43" cy="54" r="24" fill="none" stroke="#F15A30" stroke-width="7"/><circle cx="65" cy="54" r="24" fill="none" stroke="#00B49B" stroke-width="7"/></symbol>
+    <symbol id="s6" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><path d="M16 54 C 22 44 28 44 34 54 S 46 64 52 54 L 58 54 L 63 40 L 69 72 L 75 30 L 80 54 L 92 54" fill="none" stroke="url(#rg)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="grid">
+  <div class="opt"><div class="big"><svg><use href="#s1"/></svg></div><h2>1 · Pulse heart</h2><p>A red heart outline with a heartbeat running straight through it.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#s2"/></svg></div><h2>2 · Beat waves</h2><p>A red dot (your heart) sending out green sound waves (the music).</p></div>
+  <div class="opt"><div class="big"><svg><use href="#s3"/></svg></div><h2>3 · Heart meter</h2><p>Equalizer bars that together make the shape of a heart, fading red to green.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#s4"/></svg></div><h2>4 · Beat note</h2><p>A green music note whose stem zigzags like a heartbeat.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#s5"/></svg></div><h2>5 · Two rings</h2><p>A red ring and a green ring overlapping: heart and music, in sync.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#s6"/></svg></div><h2>6 · Wave to beat</h2><p>A smooth sound wave that turns into a heartbeat spike, red fading to green.</p></div>
+</div>
+
+<div class="home">
+  <div class="app"><div class="small"><svg><use href="#s1"/></svg></div><span>1</span></div>
+  <div class="app"><div class="small"><svg><use href="#s2"/></svg></div><span>2</span></div>
+  <div class="app"><div class="small"><svg><use href="#s3"/></svg></div><span>3</span></div>
+  <div class="app"><div class="small"><svg><use href="#s4"/></svg></div><span>4</span></div>
+  <div class="app"><div class="small"><svg><use href="#s5"/></svg></div><span>5</span></div>
+  <div class="app"><div class="small"><svg><use href="#s6"/></svg></div><span>6</span></div>
+</div>
+</body>
+</html>

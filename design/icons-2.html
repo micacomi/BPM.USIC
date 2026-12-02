@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BPMusic: icon ideas, round 2</title>
+<style>
+  body { margin: 0; padding: 32px; background: #2a2d31; color: #e9e9e9; font-family: "Segoe UI", system-ui, sans-serif; }
+  h1 { font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #a8adb2; margin: 0 0 24px; font-size: 14px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 22px; max-width: 900px; }
+  .opt { background: #1e2124; border-radius: 16px; padding: 18px; text-align: center; }
+  .big { width: 120px; height: 120px; border-radius: 30%; overflow: hidden; margin: 0 auto; }
+  .big svg, .small svg { width: 100%; height: 100%; display: block; }
+  .opt h2 { font-size: 20px; margin: 14px 0 2px; }
+  .opt p { font-size: 13px; color: #a8adb2; margin: 0; line-height: 1.45; }
+  .home { margin-top: 30px; max-width: 900px; border-radius: 22px; padding: 26px 20px; background: linear-gradient(160deg, #3a2a52, #1d3348 55%, #2b1f2e); display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .app { text-align: center; }
+  .small { width: 58px; height: 58px; border-radius: 30%; overflow: hidden; margin: 0 auto; }
+  .app span { display: block; font-size: 12px; margin-top: 6px; color: #fff; }
+  .disp { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>App icon: four new ideas</h1>
+<p class="sub">Different concepts this time, not variations on a heartbeat line. Big versions on top, and at real size on a home screen below.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-letter" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><text x="50" y="76" text-anchor="middle" font-family="Bahnschrift, Arial Narrow, sans-serif" font-weight="700" font-size="66" fill="#F3F1EA">B</text><rect x="76" y="44" width="9" height="9" rx="2" fill="#F15A30"/><rect x="76" y="62" width="9" height="9" rx="2" fill="#F15A30"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><circle cx="54" cy="54" r="30" fill="#F15A30"/><path d="M12 56 H38 L43 46 L50 68 L57 38 L62 56 H96" fill="none" stroke="#0A0B0C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-vinyl" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><circle cx="54" cy="54" r="38" fill="#16191B"/><circle cx="54" cy="54" r="33" fill="none" stroke="#26292B" stroke-width="1.5"/><circle cx="54" cy="54" r="27" fill="none" stroke="#26292B" stroke-width="1.5"/><circle cx="54" cy="54" r="21" fill="none" stroke="#26292B" stroke-width="1.5"/><circle cx="54" cy="54" r="15" fill="#00B49B"/><path d="M42 55 H48 L50 50 L53 60 L56 47 L58 55 H66" fill="none" stroke="#00140F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-metro" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0A0B0C"/><path d="M40 84 L48 26 H60 L68 84 Z" fill="#16191B" stroke="#F3F1EA" stroke-width="4" stroke-linejoin="round"/><line x1="54" y1="76" x2="72" y2="34" stroke="#F15A30" stroke-width="4.5" stroke-linecap="round"/><circle cx="66.5" cy="47" r="5" fill="#00B49B"/><line x1="36" y1="84" x2="72" y2="84" stroke="#F3F1EA" stroke-width="4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="grid">
+  <div class="opt">
+    <div class="big"><svg><use href="#i-letter"/></svg></div>
+    <h2>1 · Lettermark</h2>
+    <p>A bold B in the app's number font, with the red colon from "BPM:USIC". Reads like a brand.</p>
+  </div>
+  <div class="opt">
+    <div class="big"><svg><use href="#i-sun"/></svg></div>
+    <h2>2 · Red sun</h2>
+    <p>A red sun on black with a heartbeat cut through it. A quiet nod to Japanese design.</p>
+  </div>
+  <div class="opt">
+    <div class="big"><svg><use href="#i-vinyl"/></svg></div>
+    <h2>3 · Vinyl</h2>
+    <p>A record whose green centre label carries the heartbeat: music and heart in one object.</p>
+  </div>
+  <div class="opt">
+    <div class="big"><svg><use href="#i-metro"/></svg></div>
+    <h2>4 · Metronome</h2>
+    <p>A metronome, the classic tempo device, with a red arm and a green weight.</p>
+  </div>
+</div>
+
+<div class="home">
+  <div class="app"><div class="small"><svg><use href="#i-letter"/></svg></div><span>1 · Letter</span></div>
+  <div class="app"><div class="small"><svg><use href="#i-sun"/></svg></div><span>2 · Sun</span></div>
+  <div class="app"><div class="small"><svg><use href="#i-vinyl"/></svg></div><span>3 · Vinyl</span></div>
+  <div class="app"><div class="small"><svg><use href="#i-metro"/></svg></div><span>4 · Metronome</span></div>
+</div>
+</body>
+</html>

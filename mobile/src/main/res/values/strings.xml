@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">BPMusic</string>
+    <string name="disclaimer">BPMusic is an entertainment and fitness app. It is not a medical device and does not diagnose, monitor or treat any condition. Heart rate readings from consumer wearables are estimates and can be wrong. If you have any heart condition, take heart or blood pressure medication, or feel unwell, stop and talk to a doctor.</string>
+</resources>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BPMusic: variations on the current icon</title>
+<style>
+  body { margin: 0; padding: 32px; background: #2a2d31; color: #e9e9e9; font-family: "Segoe UI", system-ui, sans-serif; }
+  h1 { font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #a8adb2; margin: 0 0 24px; font-size: 14px; max-width: 780px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 22px; max-width: 920px; }
+  .opt { background: #1e2124; border-radius: 16px; padding: 18px; text-align: center; }
+  .opt.ref { outline: 1px dashed #555; }
+  .big { width: 120px; height: 120px; border-radius: 30%; overflow: hidden; margin: 0 auto; }
+  .small { width: 58px; height: 58px; border-radius: 30%; overflow: hidden; margin: 0 auto; }
+  svg { width: 100%; height: 100%; display: block; }
+  .opt h2 { font-size: 20px; margin: 14px 0 2px; }
+  .opt p { font-size: 13px; color: #a8adb2; margin: 0; line-height: 1.45; }
+  .home { margin-top: 30px; max-width: 920px; border-radius: 22px; padding: 26px 20px; background: linear-gradient(160deg, #3a2a52, #1d3348 55%, #2b1f2e); display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  .app { text-align: center; }
+  .app span { display: block; font-size: 12px; margin-top: 6px; color: #fff; }
+</style>
+</head>
+<body>
+<h1>Your current icon, six twists</h1>
+<p class="sub">Same idea every time: a heartbeat that becomes music. The first one is today's icon for reference. All are cropped the way your phone's launcher crops an adaptive icon, so what you see is what you'd get.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="86" y2="0"><stop offset="0" stop-color="#F15A30"/><stop offset=".55" stop-color="#F15A30"/><stop offset="1" stop-color="#00B49B"/></linearGradient>
+    <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="86" y2="0"><stop offset="0" stop-color="#F15A30"/><stop offset="1" stop-color="#00B49B"/></linearGradient>
+
+    <symbol id="v0" viewBox="18 18 72 72"><rect x="0" y="0" width="108" height="108" fill="#111314"/><path d="M25,55 L34,55 L38.5,45 L44.5,67 L50,39 L54,55 L57,55" fill="none" stroke="#F15A30" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M63,50 L63,60 M70,42 L70,68 M77,47 L77,63 M84,52 L84,58" fill="none" stroke="#00B49B" stroke-width="4.5" stroke-linecap="round"/></symbol>
+
+    <symbol id="v1" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><path d="M26,56 L35,56 L40,43 L47,70 L53,36 L58,56 L61,56" fill="none" stroke="#F15A30" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M68,49 V63 M76,40 V72 M84,48 V64" fill="none" stroke="#00B49B" stroke-width="6.5" stroke-linecap="round"/></symbol>
+
+    <symbol id="v2" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><path d="M24,56 L33,56 L37,46 L43,68 L49,38 L53,56 L58,56 L58,48 M64,40 V72 M70,46 V66 M76,36 V76 M82,48 V64" fill="none" stroke="url(#g)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <symbol id="v3" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><path d="M27,51 V61 M34,45 V67" fill="none" stroke="#00B49B" stroke-width="5" stroke-linecap="round"/><path d="M40,56 L44,56 L48,46 L54,68 L59,40 L63,56 L68,56" fill="none" stroke="#F15A30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M74,45 V67 M81,51 V61" fill="none" stroke="#00B49B" stroke-width="5" stroke-linecap="round"/></symbol>
+
+    <symbol id="v4" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><circle cx="54" cy="54" r="27" fill="none" stroke="#1E2224" stroke-width="5"/><path d="M54 27 A27 27 0 0 1 81 54" fill="none" stroke="#00B49B" stroke-width="5" stroke-linecap="round"/><path d="M34,56 L40,56 L43,48 L48,64 L52,42 L55,56 L58,56" fill="none" stroke="#F15A30" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M63,51 V61 M68,46 V66 M73,52 V60" fill="none" stroke="#00B49B" stroke-width="4.5" stroke-linecap="round"/></symbol>
+
+    <symbol id="v5" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><path d="M24,56 L31,56 L34,50 L38,62 L41,56 L46,56 L49,46 L54,68 L58,40 L62,56 L66,56 L69,34 L74,76 L78,30 L82,56 L86,56" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <symbol id="v6" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><path d="M48,62 V52 M56,62 V40 M64,62 V46 M72,62 V34 M80,62 V50" fill="none" stroke="#00B49B" stroke-width="5" stroke-linecap="round"/><path d="M24,62 L34,62 L37,55 L41,70 L44,62 L86,62" fill="none" stroke="#F15A30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="grid">
+  <div class="opt ref"><div class="big"><svg><use href="#v0"/></svg></div><h2>Today</h2><p>Your current icon, for comparison.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#v1"/></svg></div><h2>1 · Bold</h2><p>Same drawing, thicker and bigger, three bars instead of four. Reads much better small.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#v2"/></svg></div><h2>2 · One line</h2><p>The heartbeat and the bars drawn as one continuous line, red flowing into green.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#v3"/></svg></div><h2>3 · Centred</h2><p>The heartbeat in the middle, sound bars on both sides, like music around a heart.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#v4"/></svg></div><h2>4 · In the ring</h2><p>Today's icon inside the session screen's ring, a quarter lit in green.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#v5"/></svg></div><h2>5 · Rising</h2><p>The beats grow taller as they go, red to green: the music building with your heart.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#v6"/></svg></div><h2>6 · Rising bars</h2><p>A small heartbeat on a baseline, and green sound bars rising out of the same line.</p></div>
+</div>
+
+<div class="home">
+  <div class="app"><div class="small"><svg><use href="#v0"/></svg></div><span>Today</span></div>
+  <div class="app"><div class="small"><svg><use href="#v1"/></svg></div><span>1</span></div>
+  <div class="app"><div class="small"><svg><use href="#v2"/></svg></div><span>2</span></div>
+  <div class="app"><div class="small"><svg><use href="#v3"/></svg></div><span>3</span></div>
+  <div class="app"><div class="small"><svg><use href="#v4"/></svg></div><span>4</span></div>
+  <div class="app"><div class="small"><svg><use href="#v5"/></svg></div><span>5</span></div>
+  <div class="app"><div class="small"><svg><use href="#v6"/></svg></div><span>6</span></div>
+</div>
+</body>
+</html>

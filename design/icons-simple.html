@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BPMusic: the original, simplified</title>
+<style>
+  body { margin: 0; padding: 32px; background: #2a2d31; color: #e9e9e9; font-family: "Segoe UI", system-ui, sans-serif; }
+  h1 { font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #a8adb2; margin: 0 0 24px; font-size: 14px; max-width: 780px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 22px; max-width: 920px; }
+  .opt { background: #1e2124; border-radius: 16px; padding: 18px; text-align: center; }
+  .opt.ref { outline: 1px dashed #555; }
+  .big { width: 120px; height: 120px; border-radius: 30%; overflow: hidden; margin: 0 auto; }
+  .small { width: 58px; height: 58px; border-radius: 30%; overflow: hidden; margin: 0 auto; }
+  svg { width: 100%; height: 100%; display: block; }
+  .opt h2 { font-size: 20px; margin: 14px 0 2px; }
+  .opt p { font-size: 13px; color: #a8adb2; margin: 0; line-height: 1.45; }
+  .home { margin-top: 30px; max-width: 920px; border-radius: 22px; padding: 26px 20px; background: linear-gradient(160deg, #3a2a52, #1d3348 55%, #2b1f2e); display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .app { text-align: center; }
+  .app span { display: block; font-size: 12px; margin-top: 6px; color: #fff; }
+</style>
+</head>
+<body>
+<h1>The original, simplified</h1>
+<p class="sub">Same idea as today's icon, a heartbeat that turns into music, with fewer and fatter strokes each step, ending in a Spotify-style filled circle. Cropped the way your launcher crops icons.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="cut1" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108"><rect width="108" height="108" fill="#fff"/><path d="M31,56 L41,56 L48,40 L55,70 L59,56 M66,47 V65 M75,42 V70" fill="none" stroke="#000" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></mask>
+
+    <symbol id="o" viewBox="18 18 72 72"><rect width="108" height="108" fill="#111314"/><path d="M25,55 L34,55 L38.5,45 L44.5,67 L50,39 L54,55 L57,55" fill="none" stroke="#F15A30" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M63,50 L63,60 M70,42 L70,68 M77,47 L77,63 M84,52 L84,58" fill="none" stroke="#00B49B" stroke-width="4.5" stroke-linecap="round"/></symbol>
+
+    <symbol id="a" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><path d="M26,56 L38,56 L46,38 L54,72 L59,56" fill="none" stroke="#F15A30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M68,46 V66 M79,40 V72" fill="none" stroke="#00B49B" stroke-width="7" stroke-linecap="round"/></symbol>
+
+    <symbol id="b" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><path d="M26,56 L38,56 L46,38 L54,72 L59,56 M68,46 V66 M79,40 V72" fill="none" stroke="#00B49B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <symbol id="c" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><circle cx="54" cy="55" r="31" fill="#00B49B" mask="url(#cut1)"/></symbol>
+
+    <symbol id="d" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><circle cx="54" cy="55" r="31" fill="#F15A30" mask="url(#cut1)"/></symbol>
+
+    <symbol id="e" viewBox="18 18 72 72"><rect width="108" height="108" fill="#0A0B0C"/><circle cx="54" cy="55" r="31" fill="none" stroke="#00B49B" stroke-width="5"/><path d="M33,56 L41,56 L48,41 L55,69 L59,56" fill="none" stroke="#F15A30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M66,48 V64 M74,44 V68" fill="none" stroke="#00B49B" stroke-width="6" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="grid">
+  <div class="opt ref"><div class="big"><svg><use href="#o"/></svg></div><h2>Today</h2><p>The original, for comparison.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#a"/></svg></div><h2>a · Fewer strokes</h2><p>One beat instead of three corners, two bars instead of four, much thicker. Still red and green.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#b"/></svg></div><h2>b · One colour</h2><p>The same shape in green only. One colour is what makes a logo feel simple.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#c"/></svg></div><h2>c · Spotify style</h2><p>A filled green circle with the heartbeat and bars cut out of it. The most "logo".</p></div>
+  <div class="opt"><div class="big"><svg><use href="#d"/></svg></div><h2>d · Spotify style, red</h2><p>The same, in heart red.</p></div>
+  <div class="opt"><div class="big"><svg><use href="#e"/></svg></div><h2>e · In a circle</h2><p>The simplified red and green shape inside a thin green circle.</p></div>
+</div>
+
+<div class="home">
+  <div class="app"><div class="small"><svg><use href="#o"/></svg></div><span>Today</span></div>
+  <div class="app"><div class="small"><svg><use href="#a"/></svg></div><span>a</span></div>
+  <div class="app"><div class="small"><svg><use href="#b"/></svg></div><span>b</span></div>
+  <div class="app"><div class="small"><svg><use href="#c"/></svg></div><span>c</span></div>
+  <div class="app"><div class="small"><svg><use href="#d"/></svg></div><span>d</span></div>
+  <div class="app"><div class="small"><svg><use href="#e"/></svg></div><span>e</span></div>
+</div>
+</body>
+</html>
