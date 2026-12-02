@@ -29,9 +29,19 @@ Fourth year project, Singidunum University, Niš.
 | Waking the Spotify app and keeping it awake during a session | done |
 | In-app Spotify diagnostics (playback test, shareable log) | done |
 | Automatic playlist building per mode, with background top-ups mid-session | done |
-| Demo mode with a simulated heart rate for presentations | done |
+| Demo mode with a simulated heart rate (and stride, for Run) for presentations | done |
 | Wear OS tile (heart rate, effort ring, music tempo, one-tap start) | done |
-| Session summary with calories and HR zones | not started |
+| Six modes: Workout, Focus, Recovery, Sleep, Intervals, Run | done, unit tested |
+| Session summary: time, heart rate, zones, calories, soundtrack | done, unit tested |
+| Like, skip and "never again", on phone and watch | done, works on hardware |
+| Taste learning from likes, skips, bans and songs heard to the end | done, unit tested |
+| Real private Spotify playlists per mode, topped up on every rebuild | done, works on hardware |
+| Run mode: the beat follows the watch's step count | done, unit tested; step count not yet confirmed on hardware |
+| Sleep timer with a long fade-out | done |
+| Auto-pause when the watch comes off, resume when it is back | done, unit tested |
+| CPU wake lock for the length of a session | done |
+| Text that shrinks to fit, layouts that adapt to narrow screens | done |
+| Saved history of past sessions | not started |
 | Huawei support | not started, see below |
 | Generated / procedural music | not started, see below |
 
@@ -42,12 +52,27 @@ Fourth year project, Singidunum University, Niš.
    accept Studio's suggested bump.
 3. `:mobile` is the phone app, `:wear` is the watch app. Both use the same
    `applicationId` on purpose; Wear OS pairs the two apps by package name.
-4. `./gradlew :core:test` runs everything worth testing. `:core` is pure Kotlin
-   with no Android dependencies. That includes the Spotify player, which is
-   tested there against a fake Spotify on a fake clock.
+4. `gradle :core:test` runs everything worth testing. `:core` is pure Kotlin
+   with no Android dependencies. That includes the Spotify player, the taste
+   model and the session summary, tested there against a fake Spotify on a
+   fake clock.
 5. For Spotify tempo lookup, add `GETSONGBPM_API_KEY=your key` to
-   `local.properties`. The key is free from getsongbpm.com and is never
-   committed.
+   `local.properties`. The key is free from getsongbpm.com, which asks for a
+   public page linking back to it, and is never committed.
+
+The repository has no `gradlew` script. Android Studio builds it as is; from a
+terminal, use Gradle 8.9 with JDK 17 or 21 (JDK 25, which recent Studio builds
+bundle, is too new for Gradle 8.9):
+
+```
+gradle :core:test :mobile:assembleDebug :wear:assembleDebug
+adb -s <phone> install -r mobile/build/outputs/apk/debug/mobile-debug.apk
+adb connect <watch ip>:<port>
+adb -s <watch ip>:<port> install -r wear/build/outputs/apk/debug/wear-debug.apk
+```
+
+The watch's wireless debugging port changes every time it sleeps or restarts;
+once it is paired, `adb mdns services` shows the current one.
 
 ## Architecture
 
@@ -81,6 +106,21 @@ The two backends are the two halves of the project's argument. A local file
 can be stretched, so it follows the heart bar by bar. A stream cannot, so
 `SwapPolicy` decides when a track is wrong enough, for long enough, to be worth
 the audible cut of replacing it.
+
+## Modes
+
+| Mode | Music | Who leads |
+|---|---|---|
+| Workout | 118 to 175 bpm | follows the heart up, eases off at the ceiling |
+| Focus | 85 to 115 | follows the heart, kept steady |
+| Recovery | 70 to 105 | follows the heart down |
+| Sleep | 48 to 80 | leads: descends slowly, fades out on a timer |
+| Intervals | 100 to 165 | leads: a minute at the top, a minute at the bottom |
+| Run | 140 to 190 | follows the stride, one beat per step; the heart when walking |
+
+The safety ceiling applies in every mode. In the two that lead, crossing it
+overrides the plan: Intervals rests, and Run stops the stride pushing the
+tempo up.
 
 ## The parts worth understanding
 
@@ -121,6 +161,30 @@ your heart follows the music rather than the other way around. LEAD modes
 deliberately bypass the deadband. An earlier version did not, and the descent
 (1 BPM per 30 seconds) was smaller than the deadband, so sleep mode silently
 froze at the starting tempo forever. There is a test for that now.
+
+**Why taste never outranks tempo.** Likes, skips and bans move a score per
+artist and per genre, and the selector uses it, but only inside a shortlist
+that tempo has already decided. A liked artist comes up several times more
+often among tracks that fit the heart rate; it is never played at the wrong
+tempo because it is liked. The bound is deliberate: in an app that steers
+how hard someone works, the music's job is the tempo first. An earlier version
+added the taste score to the cost and then drew evenly from the shortlist,
+which made taste count for nothing; the draw is now weighted by it.
+
+**Why a stream aims at where the tempo is going.** A local file follows the
+slewed tempo bar by bar. A stream can only be replaced, so picking a track for
+a point halfway up a ramp means replacing it again seconds later. On a phone,
+a heart rate rising from 70 to 140 produced two cuts ten seconds apart. Streams
+now choose for the controller's target, not its current value, and a mid-song
+cut is a short volume dip rather than a hard switch.
+
+**Why the watch says when it has lost the pulse.** Taken off the wrist, the
+sensor reports invented readings for a few seconds, then nothing. The phone
+used to keep the last value on screen and in charge indefinitely, so a watch
+lying on a table read 86 bpm. The watch now drops readings its sensor flags as
+off-skin and sends an explicit "no pulse"; the phone also treats twelve
+seconds of silence the same way, and after thirty pauses the music until the
+pulse is back.
 
 **Why the onset envelope gets smoothed before autocorrelation.** Without it the
 estimator is at the mercy of bin quantisation. A true beat period of 34.45
@@ -200,6 +264,13 @@ library whose tempo is nearest your target and plays it unmodified. Tempo comes
 from an external database matched on title and artist, which means partial
 coverage and occasional mismatches between a live version and a studio cut.
 
+What the app writes back to Spotify is limited to the user's own account.
+Building playlists makes one private playlist per mode ("BPMusic · Workout"
+and so on), remembers it, and adds only tracks it does not already hold; each
+rebuild searches further than the last, so it keeps finding new music. A like
+saves the track to a private "BPMusic · Liked" playlist, and to Liked Songs
+for connections made since the `user-library-modify` permission was added.
+
 YouTube Music has no public API and its terms do not permit this use.
 
 This is the clearest argument for why the full product has to run on local
@@ -241,6 +312,10 @@ Heart rate and the health questionnaire are special-category personal data under
 GDPR and the Serbian ZZPL. They are stored in app-private storage and never
 transmitted. `ProfileStore.wipe()` is the right-to-erasure implementation.
 
+What the listener likes and skips is kept the same way, in `taste.json` in
+app-private storage, and never sent anywhere. The optional weight in the
+profile is used only to estimate calories in the session summary.
+
 ## Known gaps
 
 - Genre tags are not read from file metadata yet, so genre routing falls back to
@@ -250,8 +325,18 @@ transmitted. `ProfileStore.wipe()` is the right-to-erasure implementation.
 - Analysis runs in a plain coroutine. Move it to WorkManager with a
   `requiresCharging` constraint before shipping.
 - No BLE device picker UI; `BleHeartRateSource` takes a MAC address directly.
-- Sleep mode needs a much longer fade-out and an auto-stop timer.
+- Session summaries are shown after Stop but not saved; there is no history yet.
+- `ProfileStore.wipe()` does not yet delete `taste.json`.
+- Run mode depends on the watch reporting steps per minute during a walking
+  exercise, which is not yet confirmed on a Galaxy Watch4; without it, Run
+  follows the heart.
+- Calories use the mean of Keytel's male and female equations, since the
+  profile does not ask for sex. An estimate, labelled as one.
 
 ## Credits
 
 Tempo data for Spotify tracks provided by [GetSongBPM](https://getsongbpm.com).
+
+Colours from combination 340 of Sanzo Wada's *A Dictionary of Color
+Combinations* (Seigensha): Black, Peach Red for the heart, Sea Green for the
+music, Neutral Gray.
