@@ -10,6 +10,25 @@ stays simple.
 
 Fourth year project, Singidunum University, Niš.
 
+## The story
+
+BPMusic is a project I have been working on for two years.
+
+<!-- Write here how you got the idea. This comment does not show on GitHub. -->
+
+Two years in, I found out that apps doing something similar already exist.
+After that long, it was a real kick in the gut, and it hit harder because this
+was meant to be a project I built together with other people, and in the end
+it was mostly me.
+
+What kept me going was the work itself. I found a kind of peace in coding, and
+in properly studying and understanding the code, with Claude's help. The part
+I learned the most from was making it work with Spotify. Spotify stopped giving
+new apps the tempo of its songs at the end of 2024, which took away the one
+thing a heart-rate music app needs most. Matching the beat anyway, by finding
+each song's tempo elsewhere and choosing tracks instead of stretching them, is
+what most of the Spotify half of this project is about.
+
 ## Status
 
 | Piece | Status |
